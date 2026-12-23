@@ -1,0 +1,63 @@
+{
+  "title": "Smart Pet Care IoT - Monitoring Dashboard",
+  "uid": "smart-pet-care-iot",
+  "timezone": "browser",
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Berat Sisa Pakan di Mangkuk (gram)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "query": "from(bucket: \"petcare_telemetry\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"feeding_telemetry\" and r._field == \"weight_grams\")"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Status Ketinggian Air (0=MIN, 1=NORMAL, 2=MAX)",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "query": "from(bucket: \"petcare_telemetry\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"water_telemetry\" and r._field == \"status_code\") |> last()"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Status Koneksi Perangkat (1=ONLINE, 0=OFFLINE)",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        {
+          "query": "from(bucket: \"petcare_telemetry\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"device_status\" and r._field == \"online\") |> last()"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Suhu & Kelembapan Area Kucing (DHT22)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "query": "from(bucket: \"petcare_telemetry\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"environment_telemetry\" and (r._field == \"temperature_c\" or r._field == \"humidity_pct\"))"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Aktivitas Kucing di Area Pantauan (AI)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "query": "from(bucket: \"petcare_telemetry\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"ai_activity_monitoring\" and r._field == \"cat_detected\")"
+        }
+      ]
+    }
+  ]
+}
